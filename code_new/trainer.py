@@ -50,8 +50,9 @@ class GANTrainer(object):
         self.gpus = [int(ix) for ix in s_gpus]
         self.num_gpus = len(self.gpus)
         self.batch_size = cfg.TRAIN.BATCH_SIZE * self.num_gpus
-        torch.cuda.set_device(self.gpus[0])
-        cudnn.benchmark = True
+        if cfg.CUDA:
+            torch.cuda.set_device(self.gpus[0])
+            cudnn.benchmark = True
 
     # ############# For training stageI GAN #############
     def load_network_stageI(self):
@@ -352,8 +353,11 @@ class GANTrainer(object):
             ######################################################
             start_t = time.time()
             inputs = (txt_embedding)
-            _, fake_RIRs,c_code = \
-                nn.parallel.data_parallel(netG, inputs, self.gpus)
+            if cfg.CUDA:
+                _, fake_RIRs,c_code = \
+                    nn.parallel.data_parallel(netG, inputs, self.gpus)
+            else:
+                _, fake_RIRs,c_code = netG(inputs)
             end_t = time.time()
             diff_t = end_t - start_t
             time_list.append(diff_t)

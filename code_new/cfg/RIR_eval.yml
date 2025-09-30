@@ -3,6 +3,7 @@ CONFIG_NAME: 'eval'
 DATASET_NAME: 'RIR'
 EMBEDDING_TYPE: 'cnn-rnn'
 GPU_ID: '0,1'
+CUDA: False
 # Z_DIM: 100
 
 NET_G: '../generate/netG_epoch_242.pth'
